@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-themes="tokyo-night,dracula,catppuccin-mocha,nord,corporate-clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Case Generator 技能培训</title>
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" id="theme-link" href="./assets/themes/tokyo-night.css">
+<link rel="stylesheet" href="./assets/animations/animations.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tpl-tcg-training">
+<div class="deck">
+
+  <!-- ============ 1. COVER ============ -->
+  <section class="slide" data-title="Cover">
+    <p class="kicker">test-case-generator / 培训</p>
+    <h1 class="h1 anim-fade-up" data-anim="fade-up">Test Case<br><span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Generator</span> 技能</h1>
+    <p class="lede mt-m">用 AI 自动生成系统化、覆盖全面的黑盒测试用例</p>
+    <div class="speaker">
+      <div class="av"></div>
+      <div><b>@trainer</b><span>技能培训 · 35 min</span></div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#test-case #skill #training</span>
+      <span class="slide-number" data-current="1" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>大家好！今天要跟大家分享的是 <strong>Test Case Generator</strong> 这个 AI 技能。</p>
+      <p>简单来说，这个技能能帮你<strong>自动生成测试用例</strong>——不管你有需求文档还是只有代码，都能输出系统化的测试用例。核心价值是<strong>把测试设计过程标准化</strong>，确保每次输出都覆盖全面、结构一致。</p>
+      <p>今天的培训大概 <strong>35 分钟</strong>，分 6 个部分。先过一下议程，然后逐个展开。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 2. AGENDA ============ -->
+  <section class="slide" data-title="Agenda">
+    <p class="kicker">agenda</p>
+    <h2 class="h2">今天的议程</h2>
+    <div class="stack mt-l">
+      <div class="agenda-row"><span class="num">01</span><span class="t">技能定位：它能做什么</span><span class="d">~4min</span></div>
+      <div class="agenda-row"><span class="num">02</span><span class="t">核心能力：七种方法 × 七个维度</span><span class="d">~8min</span></div>
+      <div class="agenda-row"><span class="num">03</span><span class="t">架构：Skill-First 路由体系</span><span class="d">~6min</span></div>
+      <div class="agenda-row"><span class="num">04</span><span class="t">两条核心流程（PRD / 代码库）</span><span class="d">~8min</span></div>
+      <div class="agenda-row"><span class="num">05</span><span class="t">用例规范 + 质量门禁</span><span class="d">~6min</span></div>
+      <div class="agenda-row"><span class="num">06</span><span class="t">项目记忆 + 审查 + Takeaways</span><span class="d">~3min</span></div>
+    </div>
+    <aside class="notes">
+      <p>先过一下今天的议程，一共 <strong>6 个部分</strong>。</p>
+      <p>第一部分聊<strong>技能定位</strong>——它到底能帮你做什么，适用哪些场景。这部分比较简单，快速过。</p>
+      <p>第二部分是今天内容最重的——<strong>核心能力</strong>。七种黑盒测试方法和七个测试维度，这是整个技能的方法论基础。</p>
+      <p>第三部分讲<strong>架构</strong>，也就是 Skill-First 路由体系。理解了这个，你才知道技能是怎么把输入一步步变成输出的。</p>
+      <p>第四部分是<strong>两条核心流程</strong>的完整走读：从 PRD 生成用例的流程 A，和从代码库反推用例的流程 B。</p>
+      <p>第五部分讲<strong>用例规范和质量门禁</strong>——用例长什么样，质量怎么保证。</p>
+      <p>最后收尾讲<strong>项目记忆、审查 Agent 和总结</strong>。</p>
+      <p>OK，进入第一部分。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 3. 技能定位 ============ -->
+  <section class="slide" data-title="What is it">
+    <p class="kicker">// part 01 · 定位</p>
+    <h2 class="h2">它是什么？能做什么？</h2>
+    <div class="grid g2 mt-l">
+      <div>
+        <p class="lede">根据<strong>需求文档</strong>或<strong>代码库</strong>，自动生成系统化、覆盖全面的黑盒测试用例。</p>
+        <div class="mt-l">
+          <div class="feature-row"><span class="num blue">A</span><div><b>新项目：从 PRD 生成用例</b><p class="dim">有需求规格说明书 → 直接生成测试用例</p></div></div>
+          <div class="feature-row"><span class="num green">B</span><div><b>老项目：从代码库反推用例</b><p class="dim">无文档 → 功能点清单 → 需求规格说明书 → 用例</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card card-accent">
+          <h4>核心卖点</h4>
+          <div class="stack mt-s" style="font-size:15px;line-height:1.8;color:var(--text-2)">
+            <div>✦ 七种黑盒方法全覆盖</div>
+            <div>✦ 七个维度 × 三个视角扫描</div>
+            <div>✦ 按钮级 / 状态级 / 数据级颗粒度</div>
+            <div>✦ 项目记忆：自动积累用户偏好</div>
+            <div>✦ 支持 Markdown / Excel / CSV 输出</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#what #why</span>
+      <span class="slide-number" data-current="3" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>先说这个技能的<strong>一句话定义</strong>：根据需求文档或代码库，自动生成系统化、覆盖全面的黑盒测试用例。</p>
+      <p>它支持<strong>两种场景</strong>。场景 A 是你有 PRD，也就是需求规格说明书，技能直接基于它生成测试用例。场景 B 是你有一个老项目，没有文档或者文档过时了，技能会先遍历代码库，反推功能点，生成需求规格说明书，然后再基于这个生成用例。</p>
+      <p>右边是它的<strong>核心卖点</strong>。第一个，七种黑盒测试方法全覆盖，不是随机写用例。第二个，七个维度乘以三个视角扫描，确保不遗漏。第三个，颗粒度很细，按钮级、状态级、数据级都要覆盖。第四个，有<strong>项目记忆</strong>机制，能自动积累你的偏好和纠正过的规则。第五个，输出格式灵活，Markdown、Excel、CSV 都支持。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 4. 七种黑盒方法 ============ -->
+  <section class="slide" data-title="Black-box Methods">
+    <p class="kicker">// part 02 · 方法论</p>
+    <h2 class="h2">七种黑盒测试方法</h2>
+    <table class="tbl mt-l">
+      <tr><th>#</th><th>方法</th><th>适用场景</th></tr>
+      <tr><td>1</td><td><strong>等价类划分</strong></td><td>输入范围：文本框、数字、日期、选择</td></tr>
+      <tr><td>2</td><td><strong>边界值分析</strong></td><td>数字输入、日期范围、长度限制、分页</td></tr>
+      <tr><td>3</td><td><strong>决策表</strong></td><td>多条件互动：折扣计算、审批流程</td></tr>
+      <tr><td>4</td><td><strong>状态迁移</strong></td><td>有生命周期的实体：订单、审批、账号</td></tr>
+      <tr><td>5</td><td><strong>场景法</strong></td><td>端到端用户旅程，主流程 + 备选流</td></tr>
+      <tr><td>6</td><td><strong>正交实验法</strong></td><td>多独立参数组合：筛选表单、搜索条件</td></tr>
+      <tr><td>7</td><td><strong>错误推测法</strong></td><td>始终叠加 — 常见失败模式 + 领域经验</td></tr>
+    </table>
+    <p class="lede mt-m">每个功能点至少应用 <strong>3 种方法</strong>，错误推测法<strong>始终叠加</strong>。</p>
+    <div class="deck-footer">
+      <span class="mono">#methodology #blackbox</span>
+      <span class="slide-number" data-current="4" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>进入今天内容最重的部分——<strong>核心能力</strong>。</p>
+      <p>先讲<strong>七种黑盒测试方法</strong>。第一种，<strong>等价类划分</strong>，把输入分成有效和无效两类，每类取一个代表值测试。第二种，<strong>边界值分析</strong>，缺陷集中在边界，所以要测边界本身、边界内一格、边界外一格。</p>
+      <p>第三种，<strong>决策表</strong>，多个条件组合决定结果时，列个真值表，每个组合一条用例。第四种，<strong>状态迁移</strong>，有生命周期的实体要测所有合法迁移和非法迁移。</p>
+      <p>第五种，<strong>场景法</strong>，走完整用户旅程，包括主流程和各种备选流、失败流。第六种，<strong>正交实验法</strong>，多个独立参数组合时，用正交表选最小覆盖子集。</p>
+      <p>第七种，<strong>错误推测法</strong>，这个不单独用，是始终叠加的。空输入、特殊字符、超长字符串、并发操作、时区问题——这些常见失败模式要一直想着。</p>
+      <p>关键点：<strong>每个功能点至少用 3 种方法</strong>，确保方法论覆盖充分。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 5. 七维 × 三视角 ============ -->
+  <section class="slide" data-title="7 Dimensions × 3 Views">
+    <p class="kicker">// part 02 · 覆盖模型</p>
+    <h2 class="h2">七维度 × 三视角</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <p class="lede" style="margin-bottom:16px">每个功能模块扫描所有 7 个维度，每个维度从 3 个视角切入：</p>
+        <table class="tbl">
+          <tr><th>#</th><th>维度</th></tr>
+          <tr><td>1</td><td>功能正确性</td></tr>
+          <tr><td>2</td><td>UI & UX</td></tr>
+          <tr><td>3</td><td>接口与数据交互</td></tr>
+          <tr><td>4</td><td>异常与容错</td></tr>
+          <tr><td>5</td><td>安全性</td></tr>
+          <tr><td>6</td><td>性能与压力</td></tr>
+          <tr><td>7</td><td>兼容性</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card card-accent" style="margin-bottom:16px">
+          <h4>三个视角</h4>
+          <div class="stack mt-s" style="font-size:15px;line-height:1.8;color:var(--text-2)">
+            <div><strong style="color:var(--accent)">正向</strong>：有效输入、正常路径</div>
+            <div><strong style="color:var(--accent)">反向</strong>：无效输入、越权、违反规则</div>
+            <div><strong style="color:var(--accent)">异常</strong>：边界极值、资源耗尽、系统故障</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>扫描矩阵</h4>
+          <p class="dim" style="font-size:28px;font-weight:700;color:var(--accent);margin:8px 0">7 × 3 = 21</p>
+          <p class="dim">个扫描面，逐个检查是否适用</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#coverage #dimensions</span>
+      <span class="slide-number" data-current="5" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>讲完方法论，再讲<strong>覆盖模型</strong>。这个模型确保你不遗漏任何测试角度。</p>
+      <p>左边是<strong>七个测试维度</strong>：功能正确性、UI/UX、接口数据交互、异常容错、安全性、性能压力、兼容性。每个功能模块都要过一遍这七个维度。</p>
+      <p>右边是<strong>三个视角</strong>：正向看正常路径，反向看无效输入和越权，异常看边界极值和系统故障。</p>
+      <p>所以整个扫描矩阵是 <strong>7 乘 3 等于 21 个扫描面</strong>。不是每个组合都必须写用例——比如一个简单的查询接口可能不需要测性能——但你必须<strong>逐个检查过</strong>，确认哪些适用、哪些不适用，并且不适用的要标注理由。</p>
+      <p>这就是为什么用这个技能生成的用例<strong>覆盖度有保证</strong>——不是靠人的经验随机覆盖，而是靠系统化的矩阵扫描。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 6. 架构概览 ============ -->
+  <section class="slide" data-title="Architecture">
+    <p class="kicker">// part 03 · 架构</p>
+    <h2 class="h2">Skill-First 路由架构</h2>
+    <div class="mt-l">
+      <div class="flow-box" style="max-width:600px;margin:0 auto">
+        <strong>SKILL.md</strong>（入口元规则）
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="grid g3" style="max-width:800px;margin:0 auto">
+        <div class="flow-box" style="font-size:14px">场景判定<br>+ 加载项目记忆</div>
+        <div class="flow-arrow" style="font-size:16px">→</div>
+        <div class="flow-box accent-box" style="font-size:14px">路由到子 skill</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="grid g2" style="max-width:600px;margin:0 auto">
+        <div class="flow-box" style="font-size:14px"><strong>analyze-codebase</strong><br>代码库遍历分析</div>
+        <div class="flow-box" style="font-size:14px"><strong>design-test-cases</strong><br>测试用例设计</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box accent-box" style="max-width:400px;margin:0 auto">
+        <strong>verify-coverage</strong>（质量门禁）
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box" style="max-width:400px;margin:0 auto;font-size:14px">
+        输出 → 更新项目记忆
+      </div>
+    </div>
+    <p class="lede mt-m tc"><strong>SKILL.md 不做业务逻辑</strong>，只负责判定 + 路由。</p>
+    <div class="deck-footer">
+      <span class="mono">#architecture #routing</span>
+      <span class="slide-number" data-current="6" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>接下来讲<strong>架构</strong>。这个技能用的是一种叫 Skill-First 的架构模式。</p>
+      <p>核心思想是：<strong>SKILL.md 是唯一入口，它不做任何业务逻辑</strong>。它只做两件事——判定场景，然后路由到对应的子 skill。</p>
+      <p>上面的流程图可以看到：<strong>SKILL.md</strong> 先做场景判定，同时加载项目记忆，然后路由到下面两个子 skill 中的一个。如果用户有代码无文档，先走 <strong>analyze-codebase</strong> 做代码遍历分析；如果有 PRD，直接走 <strong>design-test-cases</strong> 做用例设计。</p>
+      <p>不管走哪条路径，最后都要经过一个<strong>强制质量门禁</strong>——verify-coverage。这个门禁检查用例的覆盖度、独立性、可验证性等指标，不通过就<strong>阻止输出</strong>。</p>
+      <p>理解这个架构很重要，因为你使用技能时，它不是一步到位的，而是一个<strong>多步骤的流水线</strong>。每一步都有明确的输入输出和质量标准。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 7. 流程 A ============ -->
+  <section class="slide" data-title="Flow A: PRD → Test Cases">
+    <p class="kicker">// part 04 · 流程 A</p>
+    <h2 class="h2">从 PRD 生成用例</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="feature-row"><span class="num blue">①</span><div><b>解析需求文档</b><p class="dim">提取输入、输出、前置条件、业务规则、用户角色、状态变化</p></div></div>
+        <div class="feature-row"><span class="num green">②</span><div><b>应用黑盒方法</b><p class="dim">每个功能点 ≥ 3 种方法</p></div></div>
+        <div class="feature-row"><span class="num orange">③</span><div><b>覆盖维度扫描</b><p class="dim">7 维度 × 3 视角 = 21 个扫描面</p></div></div>
+      </div>
+      <div>
+        <div class="feature-row"><span class="num purple">④</span><div><b>生成测试用例</b><p class="dim">8 个字段 + 粒度规则</p></div></div>
+        <div class="feature-row"><span class="num red">⑤</span><div><b>质量门禁</b><p class="dim">verify-coverage 强制检查</p></div></div>
+        <div class="feature-row"><span class="num blue">⑥</span><div><b>输出 + 更新记忆</b><p class="dim">保存到 software-testing/output/</p></div></div>
+      </div>
+    </div>
+    <p class="lede mt-m">这是最常见的场景：有 PRD，直接生成。</p>
+    <div class="deck-footer">
+      <span class="mono">#flow-a #prd</span>
+      <span class="slide-number" data-current="7" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>现在讲<strong>两条核心流程</strong>。先讲流程 A，这是最常见的场景——你有 PRD，直接生成用例。</p>
+      <p>第一步，<strong>解析需求文档</strong>。对每个功能模块提取输入、输出、前置条件、后置条件、业务规则、用户角色、状态变化。这是后续所有工作的基础。</p>
+      <p>第二步，<strong>应用黑盒方法</strong>。每个功能点至少用 3 种方法，等价类、边界值、决策表、状态迁移、场景法、正交实验、错误推测。</p>
+      <p>第三步，<strong>覆盖维度扫描</strong>。7 个维度乘 3 个视角，逐个检查。</p>
+      <p>第四步，<strong>生成测试用例</strong>。每条用例包含 8 个字段，遵循粒度规则。</p>
+      <p>第五步，<strong>质量门禁</strong>。verify-coverage 做五项检查，不通过就退回修正。</p>
+      <p>第六步，<strong>输出并更新项目记忆</strong>。保存到 software-testing/output/ 目录下。</p>
+      <p>整个流程是<strong>自动化流水线</strong>，你只需要提供 PRD，技能会按步骤执行。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 8. 流程 B ============ -->
+  <section class="slide" data-title="Flow B: Code → Test Cases">
+    <p class="kicker">// part 04 · 流程 B</p>
+    <h2 class="h2">从代码库反推用例</h2>
+    <div class="mt-l">
+      <h3 style="color:var(--accent);font-size:18px;margin-bottom:16px">三遍遍历法</h3>
+      <div class="grid g3">
+        <div class="card card-accent">
+          <h4>Pass 1 · 表面扫描</h4>
+          <p class="dim">读目录树、package.json、入口点、配置文件、数据库 schema，建立模块依赖图。</p>
+        </div>
+        <div class="card card-accent">
+          <h4>Pass 2 · 深层提取</h4>
+          <p class="dim">逐模块提取：输入校验、业务规则、状态管理、异常处理、数据约束、外部依赖。</p>
+        </div>
+        <div class="card card-accent">
+          <h4>Pass 3 · 交叉校验</h4>
+          <p class="dim">追踪完整调用链，验证状态迁移完整性，检查缺口和矛盾。</p>
+        </div>
+      </div>
+      <div class="mt-m" style="padding:16px 20px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">
+        <p style="margin:0;color:var(--text-2);font-size:15px">产出：<strong style="color:var(--text-1)">功能点遍历清单</strong> → <strong style="color:var(--text-1)">需求规格说明书</strong> → 进入流程 A 的 Step 4</p>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#flow-b #codebase</span>
+      <span class="slide-number" data-current="8" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>接下来讲<strong>流程 B</strong>——从代码库反推用例。这是老项目没有文档时的场景。</p>
+      <p>核心方法是<strong>三遍遍历法</strong>。</p>
+      <p>第一遍，<strong>表面扫描</strong>。读目录结构、package.json 识别技术栈，找路由文件、页面组件、API handler 这些入口点，读配置文件获取外部服务 URL 和特性开关，最重要的是读数据库 schema 和 ORM 模型——这是信息密度最高的地方。</p>
+      <p>第二遍，<strong>深层提取</strong>。逐个模块分析，提取六类信息：输入校验、业务规则、状态管理、异常处理、数据约束、外部依赖。每类信息都要记录具体细节。</p>
+      <p>第三遍，<strong>交叉校验</strong>。完整追踪一条操作从入口到出口的调用链，验证状态迁移是否完整，检查有没有遗漏的错误处理和输入校验。</p>
+      <p>遍历完成后，先输出<strong>功能点遍历清单</strong>，再输出<strong>需求规格说明书</strong>，然后进入流程 A 的第四步开始设计用例。</p>
+      <p>整个过程就像<strong>给代码做一次全面体检</strong>，把隐性的业务逻辑显性化。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 9. 用例结构规范 ============ -->
+  <section class="slide" data-title="Test Case Structure">
+    <p class="kicker">// part 05 · 规范</p>
+    <h2 class="h2">测试用例结构规范</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <table class="tbl">
+          <tr><th>字段</th><th>说明</th></tr>
+          <tr><td><strong>用例编号</strong></td><td><span class="mono">TC-{MODULE}-{NNN}</span></td></tr>
+          <tr><td><strong>测试模块</strong></td><td>中文模块名</td></tr>
+          <tr><td><strong>测试项/子项</strong></td><td>精确描述测试内容</td></tr>
+          <tr><td><strong>前置条件</strong></td><td>状态 + 具体数据</td></tr>
+          <tr><td><strong>测试步骤</strong></td><td>编号步骤 + 内联数据</td></tr>
+          <tr><td><strong>预期结果</strong></td><td>具体可观察的预期</td></tr>
+          <tr><td><strong>优先级</strong></td><td>高 / 中 / 低</td></tr>
+          <tr><td><strong>用例类型</strong></td><td>功能/界面/接口/异常/安全/性能/兼容性</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card card-accent" style="margin-bottom:16px">
+          <h4>粒度规则</h4>
+          <div class="stack mt-s" style="font-size:14px;line-height:1.8;color:var(--text-2)">
+            <div><strong style="color:var(--accent)">按钮级</strong>：启用/禁用、点击、双击、加载</div>
+            <div><strong style="color:var(--accent)">状态级</strong>：initial / loading / success / error</div>
+            <div><strong style="color:var(--accent)">数据级</strong>：每个边界值、每类等价类</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>反模式 ❌</h4>
+          <p class="dim">❌ "验证登录功能（含正确密码、错误密码、空密码）"<br>→ 这是 3 条用例，不是 1 条</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#structure #fields</span>
+      <span class="slide-number" data-current="9" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>现在讲<strong>用例结构规范</strong>。每条用例必须包含 8 个字段。</p>
+      <p>第一个，<strong>用例编号</strong>，格式是 TC 加模块英文缩写加三位数字，比如 TC-LOGIN-001。第二个，<strong>测试模块</strong>，中文名。第三个，<strong>测试项/子项</strong>，精确描述测什么。</p>
+      <p>第四个，<strong>前置条件</strong>，要写具体状态和数据，不能写"有效的用户名"。第五个，<strong>测试步骤</strong>，编号步骤加内联测试数据。第六个，<strong>预期结果</strong>，必须是具体可观察的。</p>
+      <p>第七个，<strong>优先级</strong>，高/中/低。核心业务流是高，重要但不阻塞是中，罕见边界是低。第八个，<strong>用例类型</strong>，功能/界面/接口/异常/安全/性能/兼容性。</p>
+      <p>右边是<strong>粒度规则</strong>和一个<strong>反模式</strong>。最常犯的错误就是把多个场景塞进一条用例——"验证登录功能"包含了正确密码、错误密码、空密码，这必须拆成三条独立用例。<strong>每条用例只测一个场景</strong>，这是硬性要求。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 10. 质量门禁 ============ -->
+  <section class="slide" data-title="Quality Gate">
+    <p class="kicker">// part 05 · 质量门禁</p>
+    <h2 class="h2">verify-coverage 强制检查</h2>
+    <div class="mt-l">
+      <table class="tbl">
+        <tr><th>#</th><th>检查项</th><th>不通过标准</th></tr>
+        <tr><td>1</td><td><strong>覆盖维度完整性</strong></td><td>7 维度未全部扫描（跳过须标注理由）</td></tr>
+        <tr><td>2</td><td><strong>用例独立性</strong></td><td>一条用例包含多个场景</td></tr>
+        <tr><td>3</td><td><strong>预期结果可验证性</strong></td><td>"运行正常""页面刷新"等模糊描述</td></tr>
+        <tr><td>4</td><td><strong>测试数据具体性</strong></td><td>"有效的用户名"等泛化数据</td></tr>
+        <tr><td>5</td><td><strong>用例编号连续性</strong></td><td>编号不连续或有重复</td></tr>
+      </table>
+    </div>
+    <div class="grid g2 mt-m">
+      <div class="card" style="border-left:3px solid #3fb950">
+        <h4 style="color:#3fb950">✅ 通过</h4>
+        <p class="dim">全部通过 → 在用例文件头部追加验证行，继续输出</p>
+      </div>
+      <div class="card" style="border-left:3px solid #f85149">
+        <h4 style="color:#f85149">❌ 阻止</h4>
+        <p class="dim">1 项以上不通过 → 退回 design-test-cases 修正，不能输出</p>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#quality-gate #verify</span>
+      <span class="slide-number" data-current="10" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>讲完用例规范，再讲<strong>质量门禁</strong>。这是整个技能的最后一道防线。</p>
+      <p><strong>verify-coverage</strong> 是一个强制执行的质量检查，<strong>不可跳过</strong>。它检查五项内容。</p>
+      <p>第一项，<strong>覆盖维度完整性</strong>——七个维度是否全部扫描过？跳过某个维度必须标注理由。第二项，<strong>用例独立性</strong>——每条用例是否只测一个场景。第三项，<strong>预期结果可验证性</strong>——不能出现"运行正常""页面刷新"这种模糊描述。</p>
+      <p>第四项，<strong>测试数据具体性</strong>——不能写"有效的用户名"，必须写具体数据。第五项，<strong>用例编号连续性</strong>——每个模块的编号必须连续，不能跳号。</p>
+      <p>结果只有两种：全部通过，在文件头部追加验证行，输出；有一项以上不通过，<strong>阻止输出</strong>，退回修正。</p>
+      <p>这就是为什么用这个技能生成的用例<strong>质量有保障</strong>——它有内置的质量门禁机制。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 11. 项目记忆 + 审查 ============ -->
+  <section class="slide" data-title="Memory & Review">
+    <p class="kicker">// part 06 · 记忆 + 审查</p>
+    <h2 class="h2">项目记忆 & 用例审查</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div>
+        <div class="card card-accent" style="margin-bottom:16px">
+          <h4>📁 项目记忆</h4>
+          <p class="dim">路径：<span class="mono" style="font-size:12px">software-testing/memory/测试用例_项目记忆.md</span></p>
+          <div class="stack mt-s" style="font-size:14px;line-height:1.8;color:var(--text-2)">
+            <div>✦ 用户偏好（如"不需要性能测试"）</div>
+            <div>✦ 项目约定（如"模块命名用英文"）</div>
+            <div>✦ 模块清单 + 用户纠正的规则</div>
+            <div>✦ 上限 2000 字，超过提示压缩</div>
+            <div>✦ 每次会话自动加载 + 自动更新</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card card-accent">
+          <h4>🔍 用例审查 Agent</h4>
+          <p class="dim" style="font-size:13px">独立审查 agent，输出前对用例质量审查</p>
+          <div class="stack mt-s" style="font-size:14px;line-height:1.8;color:var(--text-2)">
+            <div>✦ 独立性：每条用例只测一个场景</div>
+            <div>✦ 可复现性：前置条件有具体数据</div>
+            <div>✦ 预期可验证：可观测、可测量</div>
+            <div>✦ 边界覆盖：字符串/数字/枚举/列表</div>
+            <div>✦ 安全关注：认证绕过、XSS/注入</div>
+            <div>✦ 遗漏检查：对照需求文档查缺补漏</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#memory #review #agent</span>
+      <span class="slide-number" data-current="11" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>最后讲两个辅助机制——<strong>项目记忆</strong>和<strong>用例审查 Agent</strong>。</p>
+      <p><strong>项目记忆</strong>是一个非常实用的功能。它会自动积累你在使用过程中的偏好、项目约定、模块清单，以及你纠正过的规则。比如你说"不需要性能测试用例"，下次它就会记住。它存在 software-testing/memory/ 目录下，上限 2000 字，超过会提示你压缩。每次会话开始自动加载，结束自动更新。</p>
+      <p>右边是<strong>用例审查 Agent</strong>。它是一个独立的审查 agent，在输出前对用例进行质量审查。它检查六个方面：独立性、可复现性、预期可验证性、边界覆盖、安全关注、遗漏检查。</p>
+      <p>审查结论有三种：pass 直接输出，conditional-pass 标记建议后输出，<strong>fail 阻断输出</strong>退回修正。</p>
+      <p>这两个机制配合起来，确保技能的输出<strong>既符合你的个性化需求，又满足质量标准</strong>。</p>
+    </aside>
+  </section>
+
+  <!-- ============ 12. Takeaways ============ -->
+  <section class="slide" data-title="Takeaways">
+    <p class="kicker">// takeaways</p>
+    <h2 class="h2">三件事带回去</h2>
+    <div class="grid g3 mt-l">
+      <div class="card card-accent">
+        <h4>1 · 场景决定路径</h4>
+        <p class="dim">有 PRD → 流程 A；有代码 → 流程 B；不确定 → /brainstorm-test 先澄清。</p>
+      </div>
+      <div class="card card-accent">
+        <h4>2 · 方法论保证覆盖</h4>
+        <p class="dim">七种方法 × 七个维度 × 三个视角 = 系统化的全覆盖，不靠经验靠矩阵。</p>
+      </div>
+      <div class="card card-accent">
+        <h4>3 · 质量门禁不可跳过</h4>
+        <p class="dim">verify-coverage 是硬性要求。宁可退回修正，也不能输出不合格的用例。</p>
+      </div>
+    </div>
+    <div class="mt-m" style="padding:16px 20px;border:1px solid var(--border);border-radius:10px;background:var(--surface)">
+      <p style="margin:0;color:var(--text-2);font-size:15px">使用方式：将技能目录放入编辑器的 skills 目录 → 对 AI 说"帮我生成测试用例" → 技能自动路由执行</p>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">#takeaways #summary</span>
+      <span class="slide-number" data-current="12" data-total="13"></span>
+    </div>
+    <aside class="notes">
+      <p>最后总结<strong>三件事</strong>带回去。</p>
+      <p>第一，<strong>场景决定路径</strong>。有 PRD 走流程 A，有代码无文档走流程 B，不确定就用 /brainstorm-test 先澄清。不要跳过场景判定直接写用例。</p>
+      <p>第二，<strong>方法论保证覆盖</strong>。七种黑盒方法、七个测试维度、三个视角，这是一个系统化的矩阵。用这个矩阵扫描，比靠个人经验随机覆盖<strong>靠谱得多</strong>。</p>
+      <p>第三，<strong>质量门禁不可跳过</strong>。verify-coverage 是硬性要求。它会检查五项内容，有一项不通过就阻止输出。宁可退回修正，也不能输出不合格的用例。</p>
+      <p>使用方式很简单：把技能目录放到编辑器的 skills 目录下，然后对 AI 说"帮我生成测试用例"，技能会自动路由执行整个流程。</p>
+      <p>好，今天的培训就到这里。谢谢大家！</p>
+    </aside>
+  </section>
+
+  <!-- ============ 13. Q&A ============ -->
+  <section class="slide center tc" data-title="Q and A">
+    <div>
+      <div class="mono" style="font-size:120px;color:var(--accent);font-weight:800;letter-spacing:-.04em">?</div>
+      <h2 class="h2">Questions &amp; Answers</h2>
+      <p class="lede" style="margin:14px auto">扫码查看完整技能文档</p>
+      <div class="row mt-l" style="justify-content:center">
+        <span class="tag">SKILL.md · 入口文档</span>
+        <span class="tag">skills/ · 子技能目录</span>
+        <span class="tag">references/ · 方法论参考</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div style="position:fixed;bottom:12px;left:12px;font-size:11px;color:#484f5866;z-index:100;pointer-events:none">
+  S 演讲者视图 · T 切换主题 · ← → 翻页 · F 全屏 · O 总览 · R 重置计时
+</div>
+
+<script src="./assets/runtime.js"></script>
+</body>
+</html>

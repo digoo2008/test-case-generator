@@ -1,0 +1,42 @@
+{
+  "name": "test-case-generator",
+  "description": "SessionStart Hook for test-case-generator — injects entry meta-rules at session start",
+  "version": "1.0.0",
+  "hooks": {
+    "session-start": {
+      "source": "hooks/session-start.md",
+      "description": "Inject entry meta-rules (scene assessment, project memory loading, forbidden behaviors) at the beginning of each session.",
+      "platforms": {
+        "opencode": {
+          "type": "additional_context",
+          "path": "hooks/session-start.md",
+          "enabled": true
+        },
+        "qoder": {
+          "type": "additional_context",
+          "path": "hooks/session-start.md",
+          "enabled": true
+        },
+        "cursor": {
+          "type": "additional_context",
+          "path": "hooks/session-start.md",
+          "enabled": true
+        },
+        "claude-code": {
+          "type": "additionalContext",
+          "path": "hooks/session-start.md",
+          "enabled": true
+        }
+      },
+      "fallback": {
+        "type": "additional_context",
+        "path": "hooks/session-start.md",
+        "enabled": true
+      }
+    }
+  },
+  "rules": [
+    "SessionStart Hook 注入的元规则优先级高于默认系统提示，低于用户明确指令。",
+    "Hook 内容在每次新会话开始时自动注入，同一会话内不重复注入。"
+  ]
+}
